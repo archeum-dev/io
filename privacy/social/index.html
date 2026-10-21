@@ -33,7 +33,7 @@
   <main class="doc" id="main">
     <a class="back" href="/">← Back to archeum.io</a>
     <h1>Privacy Policy - Social</h1>
-    <p class="updated">Last updated: October 20, 2026</p>
+    <p class="updated">Last updated: October 21, 2026</p>
 
     <h2>Overview</h2>
     <p>Social is a decentralized social app built on the Archeum network. It connects to the node you own, which runs on your phone through the Archeum app, to read and write your social data. Archeum the publisher does not operate servers that receive or store your data.</p>
@@ -43,14 +43,14 @@
     <p>Posts and profiles you've viewed are cached in memory only, and are gone when the app closes. Social keeps these on your phone:</p>
     <ul>
       <li>The handles of other people you've come across</li>
-      <li>What it last published to people search and the tag index: your handle, name and follower count, and the tags on your own public posts with each post's likes minus dislikes</li>
+      <li>What it last published to people search and the tag index: your handle, name and follower count, and, for each of your own public posts, its tags and its likes minus dislikes</li>
       <li>Names, small profile pictures and recent notifications, for the notifications it shows</li>
       <li>Crash reports waiting to be sent</li>
       <li>App settings and preferences</li>
     </ul>
     <p>If Android backup is on, Android copies these to your Google account, apart from the crash reports waiting to be sent.</p>
     <p>A post or message you are still writing is kept only in memory, and is gone if you close the app before sending it.</p>
-    <p>Your wallet's signing key stays in the Archeum app. Social holds your encryption key while it runs, to read your private posts and messages, and signs its own requests with a key that lives only on this phone and changes daily.</p>
+    <p>Your wallet's signing key stays in the Archeum app. Social holds the private half of your encryption keypair while it runs, so it can read anything encrypted to you, and signs its own requests with a key that lives only on this phone and changes daily.</p>
 
     <h2>Data sent over the network</h2>
     <ul>
@@ -63,7 +63,7 @@
     <h2>What other users can see</h2>
     <p>Content you publish publicly (public posts, replies, your bio and wallpaper, and who you follow) is stored unencrypted on your node, and anyone can read it, without signing in. So can the name and profile photo the Archeum app publishes for you. Your likes, and your follow of someone, are stored on that person's node and are public too.</p>
     <p>Content you share with specific recipients (private posts, friends-only posts, direct messages) is end-to-end encrypted (AGE) to the recipients' public keys. Only they can decrypt it, even if someone else obtains the stored ciphertext. That a private post exists, who its audience is in broad terms (for example friends only), and who liked it can be seen by anyone, without signing in. Replies are always public, even on a private post.</p>
-    <p>When you like or dislike, reply to, repost, follow or mention someone, accept their follow request, or send them a message or a reaction, Social leaves a notice on their node: who it's from, what kind it is and which post it's about, and for a chat, who is in the conversation, plus a reaction's emoji, the amount of Ring sent, which post you shared, or how many photos you sent and the names they're stored under. Until their app collects the notice, anyone can read it, without signing in. A message's text and photos stay encrypted.</p>
+    <p>When you like or dislike, reply to, repost, follow or mention someone, accept their follow request, or send them a message or a reaction, Social leaves a notice on their node: who it's from, what kind it is and which post it's about, and for a chat, who is in the conversation, plus a reaction's emoji and which message it's on, the amount of Ring sent, which post you shared, or how many photos you sent and the names they're stored under. Until their app collects the notice, anyone can read it, without signing in. A message's text and photos stay encrypted.</p>
     <p>Archeum handles are pseudonymous: they are not tied to your real name unless you choose to share it.</p>
 
     <h2>Data we (the publisher) receive</h2>
