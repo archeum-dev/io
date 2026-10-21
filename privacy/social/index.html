@@ -33,7 +33,7 @@
   <main class="doc" id="main">
     <a class="back" href="/">← Back to archeum.io</a>
     <h1>Privacy Policy - Social</h1>
-    <p class="updated">Last updated: July 15, 2026</p>
+    <p class="updated">Last updated: October 20, 2026</p>
 
     <h2>Overview</h2>
     <p>Social is a decentralized social app built on the Archeum network. It connects to the node you own - running on your phone, through the Archeum app - to read and write your social data. Archeum the publisher does not operate servers that receive or store your data.</p>
@@ -43,41 +43,40 @@
     <ul>
       <li>Cached copies of your posts, profile, and other users' content you've viewed</li>
       <li>App settings and preferences</li>
-      <li>Draft messages and unsent posts</li>
     </ul>
-    <p>Sensitive credentials (wallet keys, encryption keys) are never handled by this app directly. They are held by the Archeum app on the same device, which signs operations on request.</p>
+    <p>A post or message you are still writing is kept only in memory, and is gone if you close the app before sending it.</p>
+    <p>Your wallet's signing key stays in the Archeum app. Social holds your encryption key while it runs, to read your private posts and messages, and signs its own requests with a key that lives only on this phone and changes daily.</p>
 
     <h2>Data sent over the network</h2>
     <ul>
-      <li><strong>Your node</strong>: posts, replies, likes, follows, messages, and profile updates are written to the node you own. You control what is public, what is encrypted, and who you share with.</li>
-      <li><strong>Other users' nodes</strong>: to read someone else's posts or send them a message, the app connects to that user's node (over QUIC) using their public Archeum handle. That node sees your network address while you're connected, as with any peer-to-peer app, and nodes that read from yours see it the same way.</li>
-      <li><strong>Handle resolution</strong>: to turn a handle like <code>@alice</code> into a node address, the app uses Archeum's feeless mesh consensus, which the nodes run among themselves. It does not sit on an outside blockchain like Ethereum, and there is no third-party lookup service. Your node publishes its own address the same way, and only the network's nodes and genuine apps can look it up: someone who only knows your handle gets no address by asking anonymously.</li>
+      <li><strong>Your node</strong>: your posts, replies, messages, and profile updates are written to the node you own. You control what is public, what is encrypted, and who you share with.</li>
+      <li><strong>Other users' nodes</strong>: to read someone else's posts or send them a message, the app connects to that user's node (over QUIC) using their public Archeum handle. A like or a reaction is stored on the node of the person whose post you reacted to. When you read someone's posts, their node sees your network address. When someone reads yours, their app learns your node's address. That's true of any peer-to-peer app.</li>
+      <li><strong>Handle resolution</strong>: to turn a handle like <code>@alice</code> into a node address, the app uses Archeum's feeless mesh consensus, which the nodes run among themselves. It does not sit on an outside blockchain like Ethereum, and there is no third-party lookup service. Your node publishes its address on the mesh, where the network's nodes and the genuine apps on it can look it up, and so can someone who writes a program that joins the mesh.</li>
     </ul>
 
     <h2>What other users can see</h2>
     <p>Content you publish publicly (public posts, profile name/bio, public likes and follows) is readable by anyone on the Archeum network and is stored unencrypted on your node.</p>
-    <p>Content you share with specific recipients (private posts, friends-only posts, direct messages) is end-to-end encrypted (AGE) to the recipients' public keys. Only they can decrypt it, even if someone else obtains the stored ciphertext.</p>
+    <p>Content you share with specific recipients (private posts, friends-only posts, direct messages) is end-to-end encrypted (AGE) to the recipients' public keys. Only they can decrypt it, even if someone else obtains the stored ciphertext. That a private post exists, and who its audience is in broad terms (for example friends only), is public.</p>
     <p>Archeum handles are pseudonymous - they are not tied to your real name unless you choose to share it.</p>
 
     <h2>Data we (the publisher) receive</h2>
-    <p><strong>Crash reports.</strong> When the app hits an error, it sends a crash report to the node of whoever owns Social on the network, so the bug can be found and fixed. A report contains the error and where in the code it happened, the app version, your phone model and Android version, and the hour it happened. A crash in the app's Android code is sent at the next launch. A crash in native code is not reported. A report is anonymous: it carries no handle, no wallet, no account or device identifier and no signature. Its error text is cleaned of the kinds of identifiers and network addresses error messages tend to quote, by matching their patterns, so one written in an unusual form can get through. It never includes your posts, messages, photos or keys. Like any connection, the receiving node sees your network address while the report arrives. It uses the first half of the address, the part that names your network, to limit how many reports one network can send, and it never stores the address. A report is deleted 90 days after the hour it happened, whether it is still waiting on your phone, waiting on the receiving node, or already read. Reports are captured with the Sentry library but are <strong>not</strong> sent to Sentry, and we use no third-party analytics or crash-reporting service. Crash reporting is on by default but optional: you can turn it off at any time in <em>Settings → Crash Reporting</em>, and when it is off nothing is sent.</p>
+    <p><strong>Crash reports.</strong> When the app hits an error, it sends a crash report to the node of whoever owns Social on the network, so the bug can be found and fixed. A report contains the error and where in the code it happened, the app version, your phone model and Android version, and the hour it happened. A crash in the app's Android code is sent after the app next starts. A crash in native code is not reported. A report is anonymous: it carries no handle, no wallet, no account or device identifier and no signature. Its error text is cleaned of the kinds of identifiers and network addresses error messages tend to quote, by matching their patterns, so one written in an unusual form can get through. It never includes your posts, messages, photos or keys. Like any connection, the receiving node sees your network address while the report arrives. It uses the first half of the address, the part that names your network, to limit how many reports one network can send, and it never stores the address. A report is deleted once it is 90 days old, counted from the hour it happened: by the receiving node within the hour, and on a phone the next time the app runs. Reports are captured with the Sentry library but are <strong>not</strong> sent to Sentry, and we use no third-party analytics or crash-reporting service. Crash reporting is on by default but optional: you can turn it off at any time in <em>Settings → Account → Privacy → Crash Reporting</em>, and when it is off nothing is sent.</p>
     <p>Beyond crash reports, we receive no analytics, no telemetry, and no ad tracking.</p>
-    <p>If you tap <em>Settings → Send Feedback</em>, the app opens the system share sheet (or email app) with recent debug logs (up to ~50&nbsp;KB, normally kept only in memory; briefly written to a temp file for the share-sheet attachment, cleaned up by the OS) addressed to <code>contact@archeum.io</code>. Nothing is sent unless you choose to send it.</p>
 
     <h2>User-generated content &amp; moderation</h2>
-    <p>Social does not moderate content centrally. You can block and mute other users locally. Content you block is filtered out of your own feed - it is not removed from the network. To report illegal content or abuse, use the <strong>Report</strong> action on any post, reply, profile, or chat message; you can also email <a href="mailto:contact@archeum.io">contact@archeum.io</a>. We will respond in line with applicable laws, but we do not control user-operated nodes.</p>
+    <p>You can block and mute other users. Content from someone you block is filtered out of your feed, and your node stops serving your content to them. It is not removed from the network. The <strong>Report</strong> action on a post or reply is for child sexual abuse material: it copies a description of what you saw, with where to find it, and opens your country's reporting hotline, where you send it yourself. Nothing reaches us.</p>
 
     <h2>Permissions</h2>
     <ul>
       <li><strong>Internet</strong>: connect to nodes.</li>
-      <li><strong>Camera</strong>: take photos/videos to post.</li>
-      <li><strong>Storage</strong>: attach existing media to posts.</li>
-      <li><strong>Notifications</strong>: alert you to replies and messages.</li>
+      <li><strong>Camera</strong>: take a photo to send in a chat.</li>
+      <li><strong>Photos</strong>: Social asks for no storage permission. Android's photo picker hands it only the photos you choose.</li>
+      <li><strong>Notifications</strong>: alert you to replies, messages, mentions, likes, reposts, follows, and reactions.</li>
     </ul>
 
     <h2>Third parties</h2>
     <ul>
-      <li><strong>Archeum app</strong> - handles all wallet signing and encryption on your behalf (same device only; no network).</li>
+      <li><strong>Archeum app</strong> - holds your wallet and signs for Social when it needs your wallet (same device only, no network).</li>
       <li><strong>Google Play Services</strong> - for app distribution.</li>
     </ul>
     <p>Social does not run on any outside blockchain and uses no third-party handle-resolution service.</p>
