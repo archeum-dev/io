@@ -46,6 +46,7 @@
       <li>Your Archeum handle(s)</li>
     </ul>
     <p>Your node's data, the node's own keys (its network identity and the key behind its TLS certificate), and the app's settings are kept as files in the app's private storage.</p>
+    <p>Apps you connect to your wallet receive your encryption key, so they can read your encrypted items.</p>
     <p>None of this leaves your device, except as described below: over the network, and in Android's backup.</p>
 
     <h2>Your node runs on your phone</h2>
@@ -60,7 +61,7 @@
     </ul>
 
     <h2>Android backup</h2>
-    <p>If Android backup is on, Android copies the app's files to your Google account, your node's data included. The TLS key, crash reports waiting to be sent, and reports from other people's phones are left out. Android's encrypted secure storage is copied only as ciphertext, under a key that never leaves this phone, so that copy can't be read anywhere else.</p>
+    <p>If Android backup is on, Android copies the app's files to your Google account, your node's data included. The TLS key, crash reports waiting to be sent, and reports from other people's phones still waiting to be read are left out. Android's encrypted secure storage is copied only as ciphertext, under a key that never leaves this phone, so that copy can't be read anywhere else.</p>
 
     <h2>Data we (the publisher) receive</h2>
     <p><strong>Crash reports.</strong> When the app hits an error, it sends a crash report to the node of whoever owns the app on the network, so the bug can be found and fixed. A report contains the error and where in the code it happened, the app version, your phone model and Android version, and the hour it happened. A crash in the app's Android code is sent after the app next starts. A crash in native code is not reported. A report is anonymous: it carries no handle, no wallet, no account or device identifier and no signature. Its error text is cleaned of the kinds of identifiers and network addresses error messages tend to quote, by matching their patterns, so one written in an unusual form can get through. It never includes your messages, your files or your keys. Like any connection, the receiving node sees your network address while the report arrives. It uses the first half of the address, the part that names your network, to limit how many reports one network can send, and it never stores the address. A report is deleted once it is 90 days old, counted from the hour it happened: by the receiving node within the hour, and on a phone the next time the app runs. Reports are captured with the Sentry library but are <strong>not</strong> sent to Sentry, and we use no third-party analytics or crash-reporting service. Crash reporting is on by default but optional: you can turn it off at any time in <em>Settings → Data &amp; Privacy → Crash Reporting</em>, and when it is off nothing is sent.</p>
