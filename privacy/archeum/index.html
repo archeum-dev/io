@@ -36,7 +36,7 @@
     <p class="updated">Last updated: October 20, 2026</p>
 
     <h2>Overview</h2>
-    <p>Archeum is a decentralized personal-infrastructure app - the wallet and key-management app for the Archeum network. The app stores cryptographic keys and identity data on your device and runs your node (the infrastructure that stores your data) <strong>on your own phone</strong>. Archeum the publisher does not operate servers that receive or store your data.</p>
+    <p>Archeum is a decentralized personal-infrastructure app: the wallet and key-management app for the Archeum network. The app stores cryptographic keys and identity data on your device and runs your node (the infrastructure that stores your data) <strong>on your own phone</strong>. Archeum the publisher does not operate servers that receive or store your data.</p>
 
     <h2>Data stored on your device</h2>
     <p>The app stores the following locally, in Android's encrypted secure storage:</p>
@@ -44,21 +44,23 @@
       <li>Your wallet private key (Ed25519) and recovery phrase</li>
       <li>Your AGE encryption keypair</li>
       <li>Your Archeum handle(s)</li>
-      <li>App settings and preferences</li>
     </ul>
-    <p>Your node's own keys, its network identity and the key behind its TLS certificate, are kept as files in the app's private storage, which only the app can read.</p>
-    <p>These values never leave your device, except as described below.</p>
+    <p>Your node's data, the node's own keys (its network identity and the key behind its TLS certificate), and the app's settings are kept as files in the app's private storage.</p>
+    <p>None of this leaves your device, except as described below: over the network, and in Android's backup.</p>
 
     <h2>Your node runs on your phone</h2>
-    <p>Your Archeum node runs as a background (foreground) service on your phone, anchored to the device's secure hardware (StrongBox, or the phone's trusted execution environment where it has none). The node stores your data locally and answers app requests on your behalf. There is no third-party server, VPS, or cloud account holding your data - the device in your pocket is the node.</p>
+    <p>Your Archeum node runs as a background (foreground) service on your phone, anchored to the device's secure hardware (StrongBox, or the phone's other secure hardware where it has none). The node stores your data locally and answers app requests on your behalf. No server, VPS or cloud account of ours or anyone else's holds your data: the device in your pocket is the node. The one copy kept elsewhere is Android's own backup, if you have it on.</p>
     <p>Other apps on the Archeum network store their data on your node too, each in its own isolated namespace. Those apps are each responsible for their own data practices, and Archeum the publisher never receives or accesses any data stored on your node.</p>
 
     <h2>Data sent over the network</h2>
     <ul>
       <li><strong>The Archeum mesh</strong>: handle ownership is settled by the network's own feeless consensus, which the nodes run among themselves. The nodes produce blocks and chain them together, so it is a blockchain in the plain sense. What it holds is small: the current state of who owns what, plus the proofs to verify it. It is not the kind of ever-growing public ledger that keeps a permanent record of every past action. To claim or resolve a handle, your node trades signed messages with other nodes over the mesh, and, as on any peer-to-peer network, the peers you connect to can see your IP address. There are no fees, no gas, no mining, and no outside RPC provider.</li>
       <li><strong>Your node</strong>: apps connect to the node on your phone over QUIC (UDP) to read and write your data. That data is under your control.</li>
-      <li><strong>Where your node is</strong>: your node publishes its network address on the mesh under your account, so that apps can reach it. The network's nodes and the genuine apps on it can look it up, and so can someone who writes a program that joins the mesh. Every app that connects to your node sees it too, as with any peer-to-peer app. While your phone is on WiFi that has IPv6, your mobile carrier address is left out. On WiFi without IPv6 your node can only be reached over mobile data, so that address is the one published.</li>
+      <li><strong>Where your node is</strong>: your node publishes its network address on the mesh under your account, so that apps can reach it. The network's nodes and the genuine apps on it can look it up, and so can someone who writes a program that joins the mesh. Every app that connects to your node sees it too, as with any peer-to-peer app. While your phone is on WiFi that has internet and IPv6, your mobile carrier address is left out. On WiFi without IPv6 your node can only be reached over mobile data, so that address is the one published.</li>
     </ul>
+
+    <h2>Android backup</h2>
+    <p>If Android backup is on, Android copies the app's files to your Google account, your node's data included. The TLS key, crash reports waiting to be sent, and reports from other people's phones are left out. Android's encrypted secure storage is copied only as ciphertext, under a key that never leaves this phone, so that copy can't be read anywhere else.</p>
 
     <h2>Data we (the publisher) receive</h2>
     <p><strong>Crash reports.</strong> When the app hits an error, it sends a crash report to the node of whoever owns the app on the network, so the bug can be found and fixed. A report contains the error and where in the code it happened, the app version, your phone model and Android version, and the hour it happened. A crash in the app's Android code is sent after the app next starts. A crash in native code is not reported. A report is anonymous: it carries no handle, no wallet, no account or device identifier and no signature. Its error text is cleaned of the kinds of identifiers and network addresses error messages tend to quote, by matching their patterns, so one written in an unusual form can get through. It never includes your messages, your files or your keys. Like any connection, the receiving node sees your network address while the report arrives. It uses the first half of the address, the part that names your network, to limit how many reports one network can send, and it never stores the address. A report is deleted once it is 90 days old, counted from the hour it happened: by the receiving node within the hour, and on a phone the next time the app runs. Reports are captured with the Sentry library but are <strong>not</strong> sent to Sentry, and we use no third-party analytics or crash-reporting service. Crash reporting is on by default but optional: you can turn it off at any time in <em>Settings → Data &amp; Privacy → Crash Reporting</em>, and when it is off nothing is sent.</p>
@@ -76,7 +78,8 @@
 
     <h2>Third parties</h2>
     <ul>
-      <li><strong>Google Play Services</strong> - for app distribution and (where used) hardware key attestation.</li>
+      <li><strong>Google Play Services</strong>: for app distribution and (where used) hardware key attestation.</li>
+      <li><strong>Google's attestation revocation list</strong>: your node downloads Google's list of revoked Android attestation keys once a day, so Google sees your node's network address then.</li>
     </ul>
     <p>Archeum does not run on any outside blockchain such as Ethereum or Base, and it uses no RPC provider, transaction bundler, or gas. Handle ownership is tracked by the network's own consensus, which the nodes run themselves. We send no data to any third-party analytics or crash-reporting service: crash reports are captured locally with the Sentry library and sent over the Archeum network, as described above.</p>
 
