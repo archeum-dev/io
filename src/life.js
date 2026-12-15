@@ -1,8 +1,9 @@
-/* Conway's Game of Life - the living background for "apps and games never die".
- * A game that is alive, and (because it re-seeds whenever it thins out) one that
- * never dies. Dim gold cells on the dark canvas, crossfading between generations
- * for a breathing feel. Idles while offscreen; a single static seed under
- * prefers-reduced-motion. Toroidal grid so patterns wrap rather than hit walls.
+/* Conway's Game of Life - the living background for "apps and games are
+ * self-sustaining". A game that is alive, and (because it re-seeds whenever it
+ * thins out) one that keeps itself going. Dim gold cells on the dark canvas,
+ * crossfading between generations for a breathing feel. Idles while offscreen;
+ * a single static seed under prefers-reduced-motion. Toroidal grid so patterns
+ * wrap rather than hit walls.
  */
 
 export function initLife(canvas) {
@@ -44,7 +45,7 @@ export function initLife(canvas) {
         next[idx(x, y)] = v; pop += v
       }
     }
-    if (pop < cols * rows * 0.05) {              // never die: re-seed a thinning board
+    if (pop < cols * rows * 0.05) {              // keep it going: re-seed a thinning board
       const add = (cols * rows * 0.14) | 0
       for (let k = 0; k < add; k++) next[(Math.random() * next.length) | 0] = 1
     }
