@@ -62,7 +62,7 @@
     </ul>
 
     <h2>Backup and device transfer</h2>
-    <p>The app turns Android's cloud backup off, so nothing of it goes to your Google account. The one backup is the file you make yourself in the app. It holds your node's data (your items, what other people sent you, and your Archon history) and your photo and name. It holds no private key. The app encrypts it under your recovery phrase before it goes anywhere, so only that phrase opens it. You choose where it goes: Google Drive, Downloads, or any other place your device's file picker offers.</p>
+    <p>The app turns Android's cloud backup off, so nothing of it goes to your Google account. The one backup is the file you make yourself in the app. It holds your node's data (your items, what other people sent you, and your Arc history) and your photo and name. It holds no private key. The app encrypts it under your recovery phrase before it goes anywhere, so only that phrase opens it. You choose where it goes: Google Drive, Downloads, or any other place your device's file picker offers.</p>
     <p>Android's device-to-device transfer, which copies straight from your old device to your new one without Google's servers, stays on. It carries your node's data, your photo and name, the app's settings, the apps you connected, and the handles of the people you've paid, been paid by, or been asked to pay. It leaves out the secure storage above (your wallet's keys, your recovery phrase, and the list of your handles): that storage opens only with a key Android keeps on the old device and never gives out, so a copy would arrive unreadable. On the new device, your recovery phrase brings the wallet and your handles back onto the data that came over. It also leaves out what names the old device on the network (the node's own keys named above and the key the app signs its requests with, all minted afresh on the new device), the network data a new device fetches again, the old device's own usage counters, crash reports waiting to be sent, reports from other people's devices still waiting to be read, and the test stats: this device's record with its random ID, and the records other devices sent your node.</p>
 
     <h2>Data we (the publisher) receive</h2>
@@ -73,7 +73,7 @@
     <ul>
       <li><strong>Internet</strong>: connect to the mesh and serve your node.</li>
       <li><strong>Notifications</strong>: Android requires a visible notification while the node runs as a foreground service.</li>
-      <li><strong>Camera</strong>: scan a recipient's wallet QR code when you send Archon. The camera runs only while the scanner is open, and no images are stored or uploaded.</li>
+      <li><strong>Camera</strong>: scan a recipient's wallet QR code when you send Arc. The camera runs only while the scanner is open, and no images are stored or uploaded.</li>
       <li><strong>Battery optimization exemption</strong> (optional): so the node can stay reachable in the background. You control whether to grant it.</li>
     </ul>
 
